@@ -7,7 +7,6 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-// Menu: BossFight > Setup Scene   (sahneyi tek seferde kurar)
 public static class BossFightSetup
 {
     static Sprite S(string path, string name)
