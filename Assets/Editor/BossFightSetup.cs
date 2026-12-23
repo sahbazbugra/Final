@@ -26,11 +26,11 @@ public static class BossFightSetup
     [MenuItem("BossFight/Setup Scene")]
     public static void Setup()
     {
-        // ---------- Kamera ----------
+        // kamera
         var cam = Camera.main;
         cam.backgroundColor = new Color(0.04f, 0.05f, 0.08f);
 
-        // ---------- PLAYER ----------
+        // player
         var player = GameObject.Find("Player");
         var sr = player.GetComponent<SpriteRenderer>();
         sr.sprite = S("Assets/Characters/Player/Player_Idle.png", "Player_Idle_0");
@@ -38,7 +38,7 @@ public static class BossFightSetup
         var pAnim = Add<Animator>(player);
         pAnim.runtimeAnimatorController = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>("Assets/Animations/Player/Player.controller");
         var ground = GameObject.Find("Ground");
-        ground.transform.position = new Vector3(0f, -5f, 0f);   // zemin carpisma kutusu (ust yuzey y=-4.5)
+        ground.transform.position = new Vector3(0f, -5f, 0f);   
         player.transform.position = new Vector3(-6f, -4.45f, 0f);
         player.transform.localScale = Vector3.one;
         var cap = player.GetComponent<CapsuleCollider2D>();
@@ -62,7 +62,7 @@ public static class BossFightSetup
         pc.jumpForce = 13f;
         pc.groundLayer = 1 << LayerMask.NameToLayer("Ground");
 
-        // ---------- Mermi prefab ----------
+        // bossun mermisi
         System.IO.Directory.CreateDirectory("Assets/Prefabs");
         var orb = new GameObject("BossOrb");
         var osr = orb.AddComponent<SpriteRenderer>();
@@ -79,12 +79,12 @@ public static class BossFightSetup
         var prefab = PrefabUtility.SaveAsPrefabAsset(orb, "Assets/Prefabs/BossOrb.prefab");
         Object.DestroyImmediate(orb);
 
-        // ---------- BOSS ----------
+        // boss
         var boss = GameObject.Find("Boss");
         if (boss != null) Object.DestroyImmediate(boss);
         boss = new GameObject("Boss");
         boss.transform.position = new Vector3(6f, -4.45f, 0f);
-        boss.transform.localScale = new Vector3(-1.7f, 1.7f, 1f);   // boss buyuk (oyuncuya bakiyor)
+        boss.transform.localScale = new Vector3(-1.7f, 1.7f, 1f);   
         var bsr = boss.AddComponent<SpriteRenderer>();
         bsr.sprite = S("Assets/Characters/Boss/Boss_Idle.png", "Boss_Idle_0");
         bsr.sortingOrder = 9;
@@ -103,7 +103,7 @@ public static class BossFightSetup
         bc.shootPoint = shoot;
         bc.projectilePrefab = prefab;
 
-        // ---------- PARALLAX ARKA PLAN ----------
+        // arka plan
         var old = GameObject.Find("Background");
         if (old != null) Object.DestroyImmediate(old);
         var bg = new GameObject("Background");
@@ -123,7 +123,7 @@ public static class BossFightSetup
             pl.strength = strength[i - 1];
         }
 
-        // ---------- UI ----------
+        // ui
         var oldCanvas = GameObject.Find("Canvas");
         if (oldCanvas != null) Object.DestroyImmediate(oldCanvas);
         var canvasGo = new GameObject("Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
@@ -164,7 +164,7 @@ public static class BossFightSetup
         var btxt = MakeText("Text", btnGo.transform, "RESTART", 56, new Color(0.1f, 0.1f, 0.1f), TextAnchor.MiddleCenter);
         Stretch(btxt.gameObject);
 
-        // ---------- GAME MANAGER ----------
+        // game manager
         var gmGo = GameObject.Find("GameManager");
         if (gmGo != null) Object.DestroyImmediate(gmGo);
         gmGo = new GameObject("GameManager");
@@ -178,8 +178,7 @@ public static class BossFightSetup
         gm.endPanel = panel;
         gm.endText = endText;
         UnityEventTools.AddVoidPersistentListener(button.onClick, gm.Restart);
-
-        // ---------- MUZIK ----------
+        // muzik
         var oldMusic = GameObject.Find("Music");
         if (oldMusic != null) Object.DestroyImmediate(oldMusic);
         var musicGo = new GameObject("Music");
@@ -189,7 +188,7 @@ public static class BossFightSetup
         src.playOnAwake = true;
         src.volume = 0.45f;
 
-        panel.SetActive(false);   // bitis paneli oyun basinda kapali
+        panel.SetActive(false);   
         EditorUtility.SetDirty(player);
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
         EditorSceneManager.SaveOpenScenes();
