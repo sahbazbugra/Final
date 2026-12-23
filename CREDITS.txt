@@ -1,0 +1,29 @@
+BOSS FIGHT - CREDITS / ASSET LISTESI
+====================================
+
+KARAKTERLER (sprite)
+- Player: "Medieval Warrior Pack 3" - LuizMelo - CC0 (Public Domain)
+  https://luizmelo.itch.io/medieval-warrior-pack-3
+- Boss:   "Evil Wizard 2" - LuizMelo - CC0 (Public Domain)
+  https://luizmelo.itch.io/evil-wizard-2
+  (Sprite sheet'ler Unity icin Python ile tek tek animasyon sheet'lerine ayrildi, resimlere dokunulmadi.)
+
+ARKA PLAN (resim + parallax katmanlari)
+- "Dark forest" 5 layer pixel art background - Vladimir Hovakimyan (val-demar) - CC0 1.0
+  https://val-demar.itch.io/dark-forest
+
+MUZIK
+- "Heavy Boss Battle 1" - MintoDog - CC0 (Public Domain)
+  https://opengameart.org/node/183631
+
+PARTIKUL EFEKTLERI
+- Hepsi Unity Particle System ile kodla (Fx.cs) olusturuldu, harici asset yok.
+
+UI
+- Saglik barlari, panel ve buton Unity'nin dahili UI sprite'lari ile yapildi (font: Unity LegacyRuntime).
+
+KOD
+- Tum C# scriptleri (PlayerController, BossController, Projectile, Health, GameManager, Fx, ParallaxLayer,
+  editor kurulum scripti) bu proje icin yazildi, Claude (Anthropic) yapay zeka asistani ile hazirlandi.
+
+Motor: Unity 6.3 LTS (6000.3.26f1), Universal 2D (URP).
